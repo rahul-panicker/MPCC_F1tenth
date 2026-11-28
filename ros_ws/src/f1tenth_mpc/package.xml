@@ -2,47 +2,55 @@
 <package format="2">
   <name>f1tenth_mpc</name>
   <version>0.0.1</version>
-  <description>A package to run MPC on the F1tenth car.</description>
+  <description>A package to run MPC on the F1tenth car. Last edit - 28.11.26</description>
 
-  <maintainer email="rahulb1411@gmail.com">Rahul Panicker</maintainer>
+  <maintainer email="rahul.panicker98@gmail.com">Rahul Panicker</maintainer>
 
   <license>MIT</license>
-  
+
   <buildtool_depend>catkin</buildtool_depend>
-  
-  <build_depend>roscpp</build_depend>
-  <build_depend>rospy</build_depend>
-  <build_depend>cpp_common</build_depend>
-  <build_depend>tf2</build_depend>
-  <build_depend>tf2_ros</build_depend>
-  <build_depend>tf2_geometry_msgs</build_depend>
-  <build_depend>ackermann_msgs</build_depend>
-  <build_depend>nav_msgs</build_depend>
-  <build_depend>sensor_msgs</build_depend>
-  <build_depend>geometry_msgs</build_depend>
-  <build_depend>interactive_markers</build_depend>
-  <build_depend>visualization_msgs</build_depend>
-  <build_depend>cv_bridge</build_depend>
-  <build_depend>std_msgs</build_depend>
-  <build_depend>image_transport</build_depend>
+
+  <!-- Core ROS -->
+  <depend>cpp_common</depend>
+  <depend>roscpp</depend>
+  <depend>roslib</depend>
+  <depend>rospy</depend>
+
+  <!-- Messages -->
+  <depend>ackermann_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+
+  <!-- Message generation for msg/scan_range.msg -->
   <build_depend>message_generation</build_depend>
-  
-  <exec_depend>roscpp</exec_depend>
-  <exec_depend>rospy</exec_depend>
-  <exec_depend>cpp_common</exec_depend>
-  <exec_depend>tf2</exec_depend>
-  <exec_depend>tf2_ros</exec_depend>
-  <exec_depend>tf2_geometry_msgs</exec_depend>
-  <exec_depend>ackermann_msgs</exec_depend>
-  <exec_depend>nav_msgs</exec_depend>
-  <exec_depend>sensor_msgs</exec_depend>
-  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <!-- Transforms -->
+  <depend>tf2</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <exec_depend>tf</exec_depend>
+
+  <!-- Visualization (used by the C++ simulator nodes) -->
+  <depend>interactive_markers</depend>
+
+  <!-- Nodes and tools started by the launch files -->
+  <exec_depend>amcl</exec_depend>
   <exec_depend>joy</exec_depend>
   <exec_depend>map_server</exec_depend>
-  <exec_depend>interactive_markers</exec_depend>
-  <exec_depend>visualization_msgs</exec_depend>
-  <exec_depend>cv_bridge</exec_depend>
-  <exec_depend>std_msgs</exec_depend>
-  <exec_depend>image_transport</exec_depend>
-  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <!-- Python libraries used by the MPCC controller scripts -->
+  <!-- casadi and acados_template are installed with pip alongside acados -->
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-pandas</exec_depend>
+  <exec_depend>python3-rospkg</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
 </package>
