@@ -18,8 +18,16 @@ RUN cd acados && \
 ENV ACADOS_SOURCE_DIR=/opt/acados 
 ENV LD_LIBRARY_PATH=/opt/acados/lib
 
+# PyPI package installation
+COPY requirements.txt /tmp/requirements.txt
+RUN pip3 install -r /tmp/requirements.txt
+RUN pip3 install /opt/acados/interfaces/acados_template
 # ROS Installation
 WORKDIR /home/ros_ws 
 COPY ros_ws/src /home/ros_ws/src 
-RUN . /opt/ros/noetic/setup.sh && apt-get update && rosdep update --include-eol-distros && rosdep install --from-paths src --ignore-src -y
-RUN . /opt/ros/noetic/setup.sh && catkin_make
+RUN . /opt/ros/noetic/setup.sh && \
+    apt-get update && \
+    rosdep update --include-eol-distros && \
+    rosdep install --from-paths src --ignore-src -y
+RUN . /opt/ros/noetic/setup.sh && \
+    catkin_make
