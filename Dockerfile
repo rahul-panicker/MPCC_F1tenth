@@ -1,5 +1,10 @@
 FROM osrf/ros:noetic-desktop-full 
 
+# Different fetch location in case Ubuntu servers are down or unreachable
+ARG UBUNTU_MIRROR=
+
+RUN if [ -n "$UBUNTU_MIRROR" ]; then sed -i -e "s|archive.ubuntu.com|$UBUNTU_MIRROR|g" -e "s|security.ubuntu.com|$UBUNTU_MIRROR|g" /etc/apt/sources.list; fi
+
 # Basic tools 
 RUN apt-get update && apt-get install -y python3-pip git
 
@@ -36,3 +41,8 @@ RUN . /opt/ros/noetic/setup.sh && \
     rosdep install --from-paths src --ignore-src -y
 RUN . /opt/ros/noetic/setup.sh && \
     catkin_make
+
+COPY docker/ros_entrypoint.sh /ros_entrypoint.sh
+RUN chmod +x /ros_entrypoint.sh 
+ENTRYPOINT [ "/ros_entrypoint.sh" ]
+CMD [ "roslaunch","f1tenth_mpc","simulator_amcl.launch" ] 
