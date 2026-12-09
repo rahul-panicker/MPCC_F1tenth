@@ -21,7 +21,7 @@ ENV LD_LIBRARY_PATH=/opt/acados/lib
 # PyPI package installation
 COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install -r /tmp/requirements.txt
-RUN pip3 install /opt/acados/interfaces/acados_template
+RUN pip3 install --no-deps /opt/acados/interfaces/acados_template
 
 RUN mkdir -p /opt/acados/bin && \
     curl -Lf -o /opt/acados/bin/t_renderer https://github.com/acados/tera_renderer/releases/download/v0.0.34/t_renderer-v0.0.34-linux && \
