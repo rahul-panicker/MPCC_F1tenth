@@ -5,6 +5,7 @@ services:
     volumes:
       - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
       - /run/desktop/mnt/host/wslg:/mnt/wslg
+      - ./ros_ws/src:/home/ros_ws/src
     environment:
       - DISPLAY=:0
       - WAYLAND_DISPLAY=wayland-0
