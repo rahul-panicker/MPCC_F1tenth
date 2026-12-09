@@ -63,7 +63,10 @@ class AMCL:
         self.init_flag = True
         self.or_hist = np.array([])
 
-        rospy.sleep(0.5)
+        # Wait for AMCL's first pose estimate: when everything starts from one launch
+        # file, AMCL may not have published yet.
+        while self.init_pos is None and not rospy.is_shutdown():
+            rospy.sleep(0.1)
 
     def amclCallback(self, amcl_data):
         car_pose = amcl_data.pose.pose
