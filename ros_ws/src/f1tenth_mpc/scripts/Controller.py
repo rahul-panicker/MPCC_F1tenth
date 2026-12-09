@@ -1,7 +1,7 @@
-from acados_template import AcadosOcp, AcadosModel, AcadosOcpSolver
-from Helper_scripts.Models import *
-from casadi import *
 import scipy.linalg as lin
+from acados_template import AcadosModel, AcadosOcp, AcadosOcpSolver
+from casadi import *
+from Helper_scripts.Models import *
 
 
 class OCP:

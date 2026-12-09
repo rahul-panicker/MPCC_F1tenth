@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 import time
-import matplotlib.pyplot as plt
 
-# Helper Scripts
-from Controller import *
-from Helper_scripts.referenceParser import *
-from Helper_scripts.GetStates import *
-from Helper_scripts.generate_vizMarkerMsg import generate_line_msg
-from Helper_scripts.RCDriver import generate_drive_msg
+import matplotlib.pyplot as plt
 
 # ROS Imports
 import rospy
 from ackermann_msgs.msg import AckermannDriveStamped
+
+# Helper Scripts
+from Controller import *
+from Helper_scripts.generate_vizMarkerMsg import generate_line_msg
+from Helper_scripts.GetStates import *
+from Helper_scripts.RCDriver import generate_drive_msg
+from Helper_scripts.referenceParser import *
 from visualization_msgs.msg import Marker
 
 
 def main(simulation=True, odometry=False, controller_type='MPCC', model_type='Kinematic Bicycle', amcl=True):
-
     # Create Publishers
     if simulation:
         drivePub = rospy.Publisher('/drive', AckermannDriveStamped, queue_size=10)  # Publisher for drive messages
