@@ -1,0 +1,22 @@
+services:
+  sim:
+    build: . 
+    image: mpcc:dev
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /run/desktop/mnt/host/wslg:/mnt/wslg
+    environment:
+      - DISPLAY=:0
+      - WAYLAND_DISPLAY=wayland-0
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir 
+    stdin_open: true
+    tty: true
+
+# Equivalent to:
+# docker run -it --rm `
+# >>   -v /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix `
+# >>   -v /run/desktop/mnt/host/wslg:/mnt/wslg `
+# >>   -e DISPLAY=:0 `
+# >>   -e WAYLAND_DISPLAY=wayland-0 `
+# >>   -e XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir `
+# >>   mpcc:dev
