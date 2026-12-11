@@ -34,11 +34,12 @@ RUN mkdir -p /opt/acados/bin && \
 
 # ROS Installation
 WORKDIR /home/ros_ws 
-COPY ros_ws/src /home/ros_ws/src 
+COPY ros_ws/src/f1tenth_mpc/package.xml /home/ros_ws/src/f1tenth_mpc/package.xml 
 RUN . /opt/ros/noetic/setup.sh && \
     apt-get update && \
     rosdep update --include-eol-distros && \
     rosdep install --from-paths src --ignore-src -y
+COPY ros_ws/src /home/ros_ws/src 
 RUN . /opt/ros/noetic/setup.sh && \
     catkin_make
 
