@@ -268,9 +268,3 @@ Harmless. The behavior controller still looks for the original simulator package
 - Optimal control problems are solved with [acados](https://github.com/acados/acados) and modeled with [CasADi](https://web.casadi.org).
 
 ---
-
-## License
-
-<!-- (Lesson 9) The repo currently has a GPLv3 LICENSE file, but package.xml says MIT. Decide which you want and make both match.
-Either way, the UPenn simulator code is MIT-licensed and its copyright notice must be kept. -->
-[TODO: MIT or GPLv3. See the LICENSE file.]
