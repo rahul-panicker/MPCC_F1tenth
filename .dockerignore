@@ -1,0 +1,27 @@
+# Files Docker doesn't need in the build context.
+# Unlike .gitignore, patterns here are relative to the repo root:
+# use **/ to match at any depth.
+
+# Version control and editor settings
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+
+# Local settings for docker compose
+.env
+
+# Python caches
+**/__pycache__
+**/*.pyc
+
+# acados generated solver code (regenerated at runtime)
+**/*_Code_Directory
+**/*_OCP.json
+
+# catkin outputs from a native (non-Docker) build
+ros_ws/build
+ros_ws/devel
+ros_ws/install
+ros_ws/src/CMakeLists.txt

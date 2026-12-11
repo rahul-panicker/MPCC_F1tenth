@@ -38,3 +38,10 @@ qtcreator-*
 
 # global CMakeLists.txt
 ros_ws/src/CMakeLists.txt 
+
+# acados generated solver code (regenerated every time the controller starts)
+*_Code_Directory/
+*_OCP.json
+
+# Local settings for docker compose
+.env
