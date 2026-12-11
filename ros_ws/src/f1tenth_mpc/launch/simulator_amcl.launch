@@ -9,14 +9,17 @@
   <node pkg="joy" name="joy_node" type="joy_node"/>
 
   <!-- Starting pose of the car in the map frame. Shared by the simulator and AMCL so they agree.
-       start_yaw = atan2(dy, dx) of the first two points of the track's centreline CSV
-       (Monza: 1.473 rad, about 84 degrees). -->
-  <arg name="start_x" default="0.0"/>
-  <arg name="start_y" default="0.0"/>
-  <arg name="start_yaw" default="1.473"/>
+       Use the first point of the track's centreline CSV, and start_yaw = atan2(dy, dx) of its first two points.
+         RST_Hallway: start_x=0.122  start_y=-6.740  start_yaw=3.069
+         Monza:       start_x=0.0    start_y=0.0     start_yaw=1.473
+       The map and the reference line in MPCC.py (track="...") must be the same track. -->
+  <arg name="start_x" default="0.122"/>
+  <arg name="start_y" default="-6.740"/>
+  <arg name="start_yaw" default="3.069"/>
 
   <!-- Launch a map from the maps folder-->
-  <arg name="map" default="$(find f1tenth_mpc)/maps/Monza_map.yaml"/>
+  <!-- RST_Hallway_4cm is RST_Hallway at 0.04 m/px. The original 0.008 m/px map is too large for AMCL to keep up. -->
+  <arg name="map" default="$(find f1tenth_mpc)/maps/RST_Hallway_4cm.yaml"/>
   <node pkg="map_server" name="map_server" type="map_server" args="$(arg map)"/>
 
   <!-- Launch the racecar model -->

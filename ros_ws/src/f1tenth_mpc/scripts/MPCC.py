@@ -27,7 +27,7 @@ def main(simulation=True, odometry=False, controller_type='MPCC', model_type='Ki
     visPub = rospy.Publisher('/visualization_marker', Marker, queue_size=10)  # Publisher for Marker messages
 
     """ EXTRACT REFERENCE """
-    ref_line = get_reference_path_from_file(track="Monza")  # track="Monza","Silverstone", "RST_Hallway", "rst_track"
+    ref_line = get_reference_path_from_file(track="RST_Hallway")  # track="Monza","Silverstone", "RST_Hallway", "rst_track"
 
     # get car starting point
     if odometry:
@@ -53,7 +53,7 @@ def main(simulation=True, odometry=False, controller_type='MPCC', model_type='Ki
     # Track parameters
     track = types.SimpleNamespace()
     track.length = param_ref_line.s[-1]
-    track.width = 1.75
+    track.width = 3  # RST_Hallway: 2.5, Monza: 1.75
 
     # Initialize trajectory storage variables
     ec_ar = np.array([])
