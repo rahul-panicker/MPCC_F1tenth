@@ -1,4 +1,4 @@
-# MPCC for F1TENTH
+# MPCC for F1TENTH (ROS 1 version: This repository is no longer maintained)
 
 <!--
   TEMPLATE GUIDE
